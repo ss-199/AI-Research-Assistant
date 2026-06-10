@@ -1,3 +1,13 @@
+---
+title: AI Research Assistant
+emoji: 📄
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # AI Research Assistant
 
 A RAG (Retrieval-Augmented Generation) pipeline that lets you upload any PDF and have a conversation with it. Ask questions and get answers grounded in the document, with page-level citations showing exactly where each answer came from.
