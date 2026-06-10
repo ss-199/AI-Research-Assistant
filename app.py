@@ -1,6 +1,7 @@
 import streamlit as st
 from pathlib import Path
 from dotenv import load_dotenv
+import tempfile
 
 load_dotenv()
 
@@ -8,9 +9,10 @@ from src.document_loader import load_pdf
 from src.text_splitter import split_documents
 from src.vector_store import add_documents, reset_collection
 from src.rag_chain import answer
-from src.config import CHUNK_SIZE, CHUNK_OVERLAP, TOP_K, SIMILARITY_THRESHOLD, UPLOADS_DIR
+from src.config import CHUNK_SIZE, CHUNK_OVERLAP, TOP_K, SIMILARITY_THRESHOLD
 
-UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
+UPLOAD_DIR = Path(tempfile.gettempdir()) / "rag_uploads"
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 st.set_page_config(page_title="AI Research Assistant", page_icon="📄", layout="wide")
 st.title("📄 AI Research Assistant")
@@ -28,7 +30,7 @@ with st.sidebar:
     if uploaded_file:
         if st.button("Process PDF", type="primary"):
             with st.spinner("Ingesting PDF…"):
-                save_path = UPLOADS_DIR / uploaded_file.name
+                save_path = UPLOAD_DIR / uploaded_file.name
                 save_path.write_bytes(uploaded_file.getvalue())
 
                 docs = load_pdf(str(save_path))
